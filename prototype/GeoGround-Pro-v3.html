@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeoGround Pro v3 | Soil & Rock Mechanics Engineering Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{
+  --ink:#102b2d;--ink2:#173b3c;--teal:#087f73;--teal2:#05665e;--soft:#e5f4f1;
+  --bg:#f2f6f5;--card:#fff;--text:#18302f;--muted:#6d7e7c;--line:#dce6e3;
+  --amber:#d88a2e;--amberbg:#fff4df;--red:#bd4545;--redbg:#fff0ef;
+  --green:#18764e;--greenbg:#e9f7ef;--blue:#3978b7;--shadow:0 14px 34px rgba(16,48,47,.08);
+  --r:17px
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 "DM Sans",sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4{font-family:"Space Grotesk",sans-serif}
+.app{display:grid;grid-template-columns:282px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;padding:20px 15px;color:#fff;background:linear-gradient(180deg,var(--ink),#0b2426);overflow:auto;z-index:30}
+.brand{display:flex;gap:12px;align-items:center;padding:4px 8px 22px}
+.logo{display:grid;width:45px;height:45px;background:linear-gradient(145deg,#19a493,var(--teal));border-radius:14px;place-items:center;font:bold 18px "Space Grotesk"}
+.brand strong{display:block;font:700 18px "Space Grotesk"}
+.brand small{display:block;color:#9db7b4;font-size:10px}
+.group{margin:14px 10px 6px;color:#718e8c;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.nav{display:flex;align-items:center;gap:10px;width:100%;padding:10px 11px;margin:3px 0;color:#bbcecc;background:none;border:0;border-radius:10px;text-align:left;font-size:12px;font-weight:600}
+.nav:hover{background:rgba(255,255,255,.07);color:#fff}
+.nav.active{background:var(--teal);color:#fff}
+.ico{display:grid;width:27px;height:27px;border-radius:8px;background:rgba(255,255,255,.08);place-items:center;font-size:10px;font-weight:700}
+.side-note{margin-top:25px;padding:14px 9px;border-top:1px solid rgba(255,255,255,.08);color:#77928f;font-size:9px}
+.work{min-width:0}
+.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;min-height:70px;padding:11px 27px;background:rgba(242,246,245,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.top h2{margin:0;font-size:18px}.top p{margin:2px 0 0;color:var(--muted);font-size:10px}
+.top-actions{display:flex;gap:8px;align-items:center}
+.main{width:min(1320px,100%);margin:auto;padding:25px 27px 60px}
+.module{display:none}.module.active{display:block;animation:in .2s ease}
+@keyframes in{from{opacity:.25;transform:translateY(5px)}}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:25px;padding:31px;color:#fff;background:radial-gradient(circle at 90% 10%,rgba(34,183,161,.28),transparent 25rem),linear-gradient(135deg,var(--ink),var(--ink2));border-radius:24px;box-shadow:var(--shadow)}
+.hero h1{margin:0 0 9px;font-size:clamp(28px,4vw,44px);line-height:1.1}
+.hero p{max-width:720px;margin:0;color:#c5d7d4}
+.pill{display:inline-block;margin-bottom:11px;padding:5px 10px;border:1px solid rgba(255,255,255,.14);border-radius:99px;background:rgba(255,255,255,.08);color:#c6e8e2;font-size:9px;font-weight:700;letter-spacing:.08em}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-content:center}
+.stat{padding:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:12px}
+.stat strong{display:block;font:700 22px "Space Grotesk"}.stat small{color:#b6cdca}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:20px 0}
+.tile{padding:16px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);cursor:pointer;transition:.18s}
+.tile:hover{transform:translateY(-3px);border-color:#96cbc4}
+.tile b{display:grid;width:38px;height:38px;margin-bottom:10px;color:var(--teal);background:var(--soft);border-radius:10px;place-items:center}
+.tile h3{margin:0 0 3px;font-size:13px}.tile p{margin:0;color:var(--muted);font-size:9px}
+.mhead{display:flex;justify-content:space-between;gap:18px;margin-bottom:19px}
+.mhead h2{margin:0;font-size:25px}.mhead p{max-width:800px;margin:4px 0 0;color:var(--muted);font-size:12px}
+.tag{height:max-content;padding:6px 10px;color:var(--teal2);background:var(--soft);border-radius:8px;font-size:9px;font-weight:700;text-transform:uppercase}
+.layout{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(330px,.72fr);gap:19px}
+.card{padding:21px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.card+.card{margin-top:16px}.chead{margin-bottom:16px}.chead h3{margin:0;font-size:16px}.chead p{margin:3px 0 0;color:var(--muted);font-size:10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.field{min-width:0}.full{grid-column:1/-1}label{display:block;margin-bottom:5px;font-size:10px;font-weight:700}
+.optional{color:#879694;font-weight:400}.input{position:relative}
+input,select,textarea{width:100%;min-height:43px;padding:8px 11px;color:var(--text);background:#fff;border:1px solid #c9d7d4;border-radius:9px;outline:0}
+input{padding-right:52px}textarea{min-height:76px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(8,127,115,.1)}
+.unit{position:absolute;right:11px;top:50%;transform:translateY(-50%);color:#82928f;font-size:9px;pointer-events:none}
+.hint{display:block;margin-top:4px;color:#889895;font-size:8px}
+.sep{margin:18px 0;border:0;border-top:1px dashed var(--line)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.btn{min-height:40px;padding:8px 14px;border:0;border-radius:9px;font-size:10px;font-weight:700;transition:.15s}
+.btn:hover{transform:translateY(-1px)}.primary{color:#fff;background:var(--teal)}.primary:hover{background:var(--teal2)}
+.secondary{color:var(--text);background:#e8efed}.outline{color:var(--teal);background:#fff;border:1px solid #a9d4cf}
+.switchline{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 11px;background:#f6f9f8;border:1px solid var(--line);border-radius:10px}
+.switchline label{margin:0}.toggle{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:10px}
+.error{display:none;margin-top:13px;padding:9px 11px;color:var(--red);background:var(--redbg);border:1px solid #efc4c1;border-radius:8px;font-size:10px}
+.error.show{display:block}.sticky{position:sticky;top:91px}
+.empty{padding:40px 12px;text-align:center;color:var(--muted)}.empty b{display:block;color:var(--text);font-size:12px}.empty p{margin:5px 0;font-size:9px}
+.result{display:none}.result.show{display:block}
+.badge{display:inline-grid;min-width:91px;min-height:66px;padding:7px 12px;color:#fff;background:linear-gradient(145deg,var(--ink),var(--teal));border-radius:13px;place-items:center;font:700 22px "Space Grotesk";text-align:center}
+.result h3{margin:12px 0 3px;font-size:17px}.summary{margin:0;color:var(--muted);font-size:10px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0}
+.metric{padding:9px;background:#f6f9f8;border:1px solid var(--line);border-radius:9px}
+.metric span{display:block;color:var(--muted);font-size:8px}.metric strong{display:block;margin-top:2px;font-size:13px}
+.note{margin-top:12px;padding:10px;color:#76511f;background:var(--amberbg);border:1px solid #efd8ae;border-radius:9px;font-size:9px}
+.note.good{color:var(--green);background:var(--greenbg);border-color:#c2e8d0}.note.bad{color:var(--red);background:var(--redbg);border-color:#edc8c5}
+.logic{margin:12px 0 0;padding:0;list-style:none}.logic li{position:relative;margin-bottom:6px;padding:7px 8px 7px 26px;background:#f6f9f8;border-radius:8px;font-size:9px}
+.logic li:before{position:absolute;left:9px;color:var(--green);content:"✓";font-weight:700}
+.formula{padding:14px;background:#f6f9f8;border:1px solid var(--line);border-radius:11px;font:600 12px "Space Grotesk"}
+.twobox{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.classbox{padding:13px;background:#f6f9f8;border:1px solid var(--line);border-radius:11px}
+.classbox small{display:block;color:var(--muted);font-size:8px;text-transform:uppercase}.classbox strong{display:block;margin:4px 0;font:700 20px "Space Grotesk"}.classbox p{margin:0;font-size:9px;color:var(--muted)}
+.guide{padding:14px;background:#fbfcfc;border:1px solid var(--line);border-radius:13px}
+.guide summary{cursor:pointer;font-weight:700;font-family:"Space Grotesk";font-size:13px}
+.guide p,.guide li{color:var(--muted);font-size:10px}
+.guide ul{margin:8px 0 0;padding-left:17px}
+.table{width:100%;border-collapse:collapse;font-size:9px}
+.table th,.table td{padding:8px;border:1px solid var(--line);text-align:left}.table th{background:#f7f9f8;color:var(--muted)}
+.core-row{display:grid;grid-template-columns:1fr 60px;gap:8px;margin-bottom:7px}
+.report{padding:29px;background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}
+.rhead{display:flex;justify-content:space-between;padding-bottom:17px;border-bottom:2px solid var(--ink)}
+.rhead h2{margin:0}.rhead p{margin:3px 0;color:var(--muted);font-size:9px}.rlogo{color:var(--teal);font:700 17px "Space Grotesk"}
+.rsec{margin-top:18px}.rsec h3{margin:0 0 8px;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:9px}th,td{padding:8px;border:1px solid var(--line);text-align:left}th{width:37%;background:#f7f9f8;color:var(--muted)}
+.disclaimer{margin-top:18px;padding:11px;color:var(--muted);background:#f6f9f8;border-left:3px solid var(--amber);font-size:8px}
+.menu{display:none}.overlay{display:none}
+@media(max-width:1100px){.app{grid-template-columns:240px 1fr}.tiles{grid-template-columns:1fr 1fr}.hero{grid-template-columns:1fr}}
+@media(max-width:850px){
+  .app{display:block}.side{position:fixed;left:-290px;width:280px;transition:.2s}.side.open{left:0}
+  .overlay.show{display:block;position:fixed;inset:0;background:#0006;z-index:25}.menu{display:block}
+  .layout{grid-template-columns:1fr}.sticky{position:static}.top{padding:10px 15px}.main{padding:19px 15px 45px}
+}
+@media(max-width:580px){.grid,.grid.three,.grid.four,.twobox{grid-template-columns:1fr}.tiles{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.mhead{display:block}.tag{display:inline-block;margin-top:8px}.hero{padding:22px}}
+@media print{
+  body{background:#fff}.side,.top,.module:not(#report),#report .mhead,.report-controls,.overlay{display:none!important}
+  .app{display:block}.main{padding:0}#report{display:block!important}.report{border:0;box-shadow:none;padding:10mm}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side" id="side">
+  <div class="brand"><div class="logo">GG</div><div><strong>GeoGround Pro</strong><small>v3 Engineering Platform</small></div></div>
+
+  <div class="group">Workspace</div>
+  <button class="nav active" data-page="dashboard"><i class="ico">⌂</i>Dashboard</button>
+
+  <div class="group">Soil Mechanics</div>
+  <button class="nav" data-page="soil"><i class="ico">US</i>USCS & AASHTO</button>
+  <button class="nav" data-page="phase"><i class="ico">3Φ</i>Phase Relationships</button>
+  <button class="nav" data-page="compaction"><i class="ico">γd</i>Compaction Control</button>
+  <button class="nav" data-page="stress"><i class="ico">σ′</i>Effective Stress</button>
+  <button class="nav" data-page="bearing"><i class="ico">qu</i>Bearing Capacity</button>
+  <button class="nav" data-page="seepage"><i class="ico">k</i>Seepage & Permeability</button>
+
+  <div class="group">Rock Mechanics</div>
+  <button class="nav" data-page="rqd"><i class="ico">RQ</i>RQD Assessment</button>
+  <button class="nav" data-page="rmr"><i class="ico">RM</i>RMR Classification</button>
+  <button class="nav" data-page="qsystem"><i class="ico">Q</i>Q-System</button>
+  <button class="nav" data-page="gsi"><i class="ico">HB</i>GSI / Hoek–Brown</button>
+  <button class="nav" data-page="point"><i class="ico">PL</i>Point Load Index</button>
+  <button class="nav" data-page="slope"><i class="ico">∠</i>Rock Slope Screening</button>
+
+  <div class="group">Documentation</div>
+  <button class="nav" data-page="report"><i class="ico">PDF</i>Combined Report</button>
+
+  <div class="side-note">Built for preliminary engineering assessment, laboratory checks and training support. Final design requires professional review.</div>
+</aside>
+<div class="overlay" id="overlay"></div>
+
+<section class="work">
+<header class="top">
+  <div style="display:flex;gap:10px;align-items:center">
+    <button class="btn secondary menu" id="menu">☰</button>
+    <div><h2 id="pageTitle">Engineering Dashboard</h2><p id="pageSub">Integrated soil and rock mechanics workspace</p></div>
+  </div>
+  <div class="top-actions">
+    <label class="toggle"><input id="beginner" type="checkbox" checked> Beginner guidance</label>
+    <button class="btn outline" onclick="go('report')">View Report</button>
+    <button class="btn primary" onclick="window.print()">Print</button>
+  </div>
+</header>
+
+<main class="main">
+
+<section class="module active" id="dashboard">
+  <div class="hero">
+    <div><span class="pill">SOIL + ROCK MECHANICS PLATFORM</span>
+      <h1>One clear workspace for everyday geotechnical calculations.</h1>
+      <p>Classify soils, assess rock masses, calculate field-control parameters, screen stability risks and generate a combined preliminary engineering report.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>12</strong><small>Calculation modules</small></div>
+      <div class="stat"><strong>6</strong><small>Classification workflows</small></div>
+      <div class="stat"><strong>SI</strong><small>Primary units</small></div>
+      <div class="stat"><strong>PDF</strong><small>Print-ready report</small></div>
+    </div>
+  </div>
+
+  <div class="tiles">
+    <article class="tile" onclick="go('soil')"><b>US</b><h3>Classify Soil</h3><p>USCS, AASHTO M 145, Group Index and subgrade note.</p></article>
+    <article class="tile" onclick="go('rmr')"><b>RM</b><h3>Classify Rock Mass</h3><p>Dropdown-driven RMR ratings to avoid invalid raw entries.</p></article>
+    <article class="tile" onclick="go('qsystem')"><b>Q</b><h3>Assess Underground Ground</h3><p>Q-value, equivalent dimension and preliminary support note.</p></article>
+    <article class="tile" onclick="go('bearing')"><b>qu</b><h3>Check Foundation Capacity</h3><p>Terzaghi preliminary bearing capacity with factor of safety.</p></article>
+  </div>
+
+  <div class="card">
+    <div class="chead"><h3>What changed in v3</h3><p>The platform now behaves more like a practical engineering assistant than a collection of isolated calculators.</p></div>
+    <div class="grid three">
+      <div class="classbox"><small>Reliability</small><strong>Fixed edge cases</strong><p>Nonplastic soils, RQD piece entry, Hoek–Brown labelling and safer rock-mass inputs.</p></div>
+      <div class="classbox"><small>Usability</small><strong>Guided workflows</strong><p>Built-in reference panels explain formulas, input meaning and limitations.</p></div>
+      <div class="classbox"><small>Scope</small><strong>More field tools</strong><p>Effective stress, bearing capacity, seepage, RMR, Q, GSI, point-load and slope screening.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="module" id="soil">
+  <div class="mhead"><div><h2>USCS & AASHTO M 145 Soil Classification</h2><p>Parallel soil classification with nonplastic and organic-soil handling.</p></div><span class="tag">ASTM D2487 · AASHTO M 145</span></div>
+  <div class="layout"><div>
+    <div class="card"><div class="chead"><h3>Laboratory classification data</h3><p>Enter cumulative percent passing values and Atterberg limits for the No. 40 fraction.</p></div>
+      <div class="grid three">
+        <div class="field"><label>Passing No. 4</label><div class="input"><input id="s-p4" type="number"><span class="unit">%</span></div></div>
+        <div class="field"><label>Passing No. 10</label><div class="input"><input id="s-p10" type="number"><span class="unit">%</span></div></div>
+        <div class="field"><label>Passing No. 40</label><div class="input"><input id="s-p40" type="number"><span class="unit">%</span></div></div>
+        <div class="field"><label>Passing No. 200</label><div class="input"><input id="s-p200" type="number"><span class="unit">%</span></div></div>
+        <div class="field"><label>Liquid Limit, LL</label><div class="input"><input id="s-ll" type="number"><span class="unit">%</span></div></div>
+        <div class="field"><label>Plastic Limit, PL</label><div class="input"><input id="s-pl" type="number"><span class="unit">%</span></div></div>
+      </div>
+      <hr class="sep">
+      <div class="grid three">
+        <div class="field"><label>D10 <span class="optional">Optional</span></label><div class="input"><input id="s-d10" type="number"><span class="unit">mm</span></div></div>
+        <div class="field"><label>D30 <span class="optional">Optional</span></label><div class="input"><input id="s-d30" type="number"><span class="unit">mm</span></div></div>
+        <div class="field"><label>D60 <span class="optional">Optional</span></label><div class="input"><input id="s-d60" type="number"><span class="unit">mm</span></div></div>
+        <div class="field full">
+          <div class="switchline">
+            <div><label>Special classification flags</label><span class="hint">Use only when the laboratory report supports the selection.</span></div>
+            <label class="toggle"><input id="s-np" type="checkbox"> Nonplastic fines</label>
+            <label class="toggle"><input id="s-org" type="checkbox"> Organic soil</label>
+            <label class="toggle"><input id="s-peat" type="checkbox"> Peat / highly organic</label>
+          </div>
+        </div>
+      </div>
+      <div class="actions"><button class="btn primary" onclick="soilCalc()">Run Classification</button><button class="btn secondary" onclick="sample('soil')">Load Clay Sample</button><button class="btn secondary" onclick="sample('soilNP')">Load NP Sand</button></div>
+      <div class="error" id="s-err"></div>
+    </div>
+    <details class="guide"><summary>Reference guide</summary>
+      <ul>
+        <li>USCS: fine-grained if No. 200 passing is 50% or more; otherwise coarse-grained.</li>
+        <li>AASHTO M 145: granular if No. 200 passing is 35% or less; otherwise silt-clay material.</li>
+        <li>Group Index is clamped from 0 to 20 and should be reported with the AASHTO group.</li>
+        <li>Organic soils require additional laboratory evidence. This tool warns instead of pretending certainty.</li>
+      </ul>
+    </details>
+  </div><aside><div class="card sticky"><div class="chead"><h3>Classification Result</h3></div>
+    <div class="empty" id="s-empty"><b>No classification yet</b><p>Enter the laboratory dataset and run the assessment.</p></div>
+    <div class="result" id="s-result">
+      <div class="twobox"><div class="classbox"><small>USCS</small><strong id="s-uscs"></strong><p id="s-uname"></p></div><div class="classbox"><small>AASHTO</small><strong id="s-aashto"></strong><p id="s-rating"></p></div></div>
+      <div class="metrics" id="s-met"></div><ul class="logic" id="s-logic"></ul><div class="note" id="s-note"></div>
+    </div>
+  </div></aside></div>
+</section>
+
+<section class="module" id="phase">
+  <div class="mhead"><div><h2>Soil Phase Relationships</h2><p>Calculate dry unit weight, void ratio, porosity, saturation and saturated unit weight.</p></div><span class="tag">THREE-PHASE SYSTEM</span></div>
+  <div class="layout"><div><div class="card"><div class="chead"><h3>Measured soil properties</h3></div>
+    <div class="grid">
+      <div class="field"><label>Bulk Unit Weight, γ</label><div class="input"><input id="ph-g" type="number"><span class="unit">kN/m³</span></div></div>
+      <div class="field"><label>Water Content, w</label><div class="input"><input id="ph-w" type="number"><span class="unit">%</span></div></div>
+      <div class="field"><label>Specific Gravity, Gs</label><div class="input"><input id="ph-gs" type="number" value="2.65"><span class="unit">—</span></div></div>
+      <div class="field"><label>Unit Weight of Water, γw</label><div class="input"><input id="ph-gw" type="number" value="9.81"><span class="unit">kN/m³</span></div></div>
+    </div><div class="actions"><button class="btn primary" onclick="phaseCalc()">Calculate</button><button class="btn secondary" onclick="sample('phase')">Load Sample</button></div><div class="error" id="ph-err"></div>
+  </div><details class="guide"><summary>Reference guide</summary><p>Use decimal water content in equations: w = water content / 100. Degree of saturation above 100% means inconsistent lab inputs or unit error.</p></details></div>
+  <aside><div class="card sticky"><div class="chead"><h3>Phase Properties</h3></div><div class="empty" id="ph-empty"><b>Awaiting soil data</b></div><div class="result" id="ph-result"><div class="badge">3Φ</div><h3>Calculated soil state</h3><div class="metrics" id="ph-met"></div><div class="note" id="ph-note"></div></div></div></aside></div>
+</section>
+
+<section class="module" id="compaction">
+  <div class="mhead"><div><h2>Field Compaction Control</h2><p>Check relative compaction and moisture deviation for earthworks.</p></div><span class="tag">EARTHWORK QC</span></div>
+  <div class="layout"><div><div class="card"><div class="chead"><h3>Field and Proctor data</h3></div>
+    <div class="grid">
+      <div class="field"><label>Field Bulk Unit Weight</label><div class="input"><input id="co-g" type="number"><span class="unit">kN/m³</span></div></div>
+      <div class="field"><label>Field Water Content</label><div class="input"><input id="co-w" type="number"><span class="unit">%</span></div></div>
+      <div class="field"><label>Maximum Dry Unit Weight</label><div class="input"><input id="co-max" type="number"><span class="unit">kN/m³</span></div></div>
+      <div class="field"><label>Specified Minimum</label><div class="input"><input id="co-target" type="number" value="95"><span class="unit">%</span></div></div>
+      <div class="field"><label>Optimum Moisture Content <span class="optional">Optional</span></label><div class="input"><input id="co-omc" type="number"><span class="unit">%</span></div></div>
+    </div><div class="actions"><button class="btn primary" onclick="compCalc()">Check Compliance</button><button class="btn secondary" onclick="sample('compaction')">Load Sample</button></div><div class="error" id="co-err"></div>
+  </div></div><aside><div class="card sticky"><div class="chead"><h3>Compaction Result</h3></div><div class="empty" id="co-empty"><b>Awaiting field data</b></div><div class="result" id="co-result"><div class="badge" id="co-badge"></div><h3 id="co-title"></h3><div class="metrics" id="co-met"></div><div class="note" id="co-note"></div></div></div></aside></div>
+</section>
+
+<section class="module" id="stress">
+  <div class="mhead"><div><h2>Effective Vertical Stress Profile</h2><p>Calculate total stress, pore-water pressure and effective stress at depth.</p></div><span class="tag">σ′ = σ − u</span></div>
+  <div class="layout"><div><div class="card"><div class="chead"><h3>Single-layer screening model</h3><p>For layered profiles, calculate each layer separately or use the result as a quick check.</p></div>
+    <div class="grid">
+      <div class="field"><label>Depth Below Ground Surface, z</label><div class="input"><input id="st-z" type="number"><span class="unit">m</span></div></div>
+      <div class="field"><label>Total Unit Weight Above WT, γmoist</label><div class="input"><input id="st-gm" type="number"><span class="unit">kN/m³</span></div></div>
+      <div class="field"><label>Saturated Unit Weight, γsat</label><div class="input"><input id="st-gs" type="number"><span class="unit">kN/m³</span></div></div>
+      <div class="field"><label>Water Table Depth</label><div class="input"><input id="st-wt" type="number"><span class="unit">m</span></div></div>
+      <div class="field"><label>Unit Weight of Water, γw</label><div class="input"><input id="st-gw" type="number" value="9.81"><span class="unit">kN/m³</span></div></div>
+      <div class="field"><label>Surface Surcharge <span class="optional">Optional</span></label><div class="input"><input id="st-q" type="number" value="0"><span class="unit">kPa</span></div></div>
+    </div><div class="actions"><button class="btn primary" onclick="stressCalc()">Calculate Stress</button><button class="btn secondary" onclick="sample('stress')">Load Sample</button></div><div class="error" id="st-err"></div>
+  </div></div><aside><div class="card sticky"><div class="chead"><h3>Stress Result</h3></div><div class="empty" id="st-empty"><b>Awaiting profile data</b></div><div class="result" id="st-result"><div class="badge">σ′</div><h3>Effective stress at depth</h3><div class="metrics" id="st-met"></div><div class="note" id="st-note"></div></div></div></aside></div>
+</section>
+
+<section class="module" id="bearing">
+  <div class="mhead"><div><h2>Terzaghi Bearing Capacity</h2><p>Preliminary ultimate and allowable bearing capacity for shallow foundations.</p></div><span class="tag">PRELIMINARY DESIGN CHECK</span></div>
+  <div class="layout"><div><div class="card"><div class="chead"><h3>Foundation and soil parameters</h3></div>
+    <div class="grid three">
+      <div class="field"><label>Foundation Type</label><select id="bc-type"><option value="strip">Strip</option><option value="square">Square</option><option value="circular">Circular</option></select></div>
+      <div class="field"><label>Foundation Width, B</label><div class="input"><input id="bc-b" type="number"><span class="unit">m</span></div></div>
+      <div class="field"><label>Embedment Depth, Df</label><div class="input"><input id="bc-df" type="number"><span class="unit">m</span></div></div>
+      <div class="field"><label>Cohesion, c′</label><div class="input"><input id="bc-c" type="number"><span class="unit">kPa</span></div></div>
+      <div class="field"><label>Friction Angle, φ′</label><div class="input"><input id="bc-phi" type="number"><span class="unit">°</span></div></div>
+      <div class="field"><label>Soil Unit Weight, γ</label><div class="input"><input id="bc-g" type="number"><span class="unit">kN/m³</span></div></div>
+      <div class="field"><label>Factor of Safety</label><input id="bc-fs" type="number" value="3"></div>
+    </div><div class="actions"><button class="btn primary" onclick="bearingCalc()">Calculate Capacity</button><button class="btn secondary" onclick="sample('bearing')">Load Sample</button></div><div class="error" id="bc-err"></div>
+  </div><details class="guide"><summary>Reference guide</summary><p>Terzaghi bearing-capacity factors are used. This is a preliminary check for general shear conditions and does not account for settlement, eccentricity, inclination, layered soils or groundwater corrections.</p></details></div>
+  <aside><div class="card sticky"><div class="chead"><h3>Bearing Capacity Result</h3></div><div class="empty" id="bc-empty"><b>Awaiting foundation data</b></div><div class="result" id="bc-result"><div class="badge" id="bc-badge"></div><h3 id="bc-title"></h3><div class="metrics" id="bc-met"></div><div class="note" id="bc-note"></div></div></div></aside></div>
+</section>
+
+<section class="module" id="seepage">
+  <div class="mhead"><div><h2>Seepage & Permeability</h2><p>Calculate Darcy flow, hydraulic gradient and simple laboratory permeability values.</p></div><span class="tag">DARCY LAW</span></div>
+  <div class="layout"><div><div class="card"><div class="chead"><h3>Darcy flow</h3></div>
+    <div class="grid">
+      <div class="field"><label>Hydraulic Conductivity, k</label><div class="input"><input id="sp-k" type="number"><span class="unit">m/s</span></div></div>
+      <div class="field"><label>Head Loss, Δh</label><div class="input"><input id="sp-dh" type="number"><span class="unit">m</span></div></div>
+      <div class="field"><label>Flow Length, L</label><div class="input"><input id="sp-l" type="number"><span class="unit">m</span></div></div>
+      <div class="field"><label>Flow Area, A</label><div class="input"><input id="sp-a" type="number"><span class="unit">m²</span></div></div>
+    </div><div class="actions"><button class="btn primary" onclick="seepCalc()">Calculate Flow</button><button class="btn secondary" onclick="sample('seepage')">Load Sample</button></div><div class="error" id="sp-err"></div>
+  </div><details class="guide"><summary>Reference guide</summary><p>Darcy flow: q = k i A, where hydraulic gradient i = Δh / L. Use only for laminar seepage through saturated soil.</p></details></div>
+  <aside><div class="card sticky"><div class="chead"><h3>Seepage Result</h3></div><div class="empty" id="sp-empty"><b>Awaiting seepage data</b></div><div class="result" id="sp-result"><div class="badge">q</div><h3>Darcy flow estimate</h3><div class="metrics" id="sp-met"></div><div class="note" id="sp-note"></div></div></div></aside></div>
+</section>
+
+<section class="module" id="rqd">
+  <div class="mhead"><div><h2>Rock Quality Designation</h2><p>Calculate RQD from individual core pieces or from a pre-summed qualifying length.</p></div><span class="tag">CORE QUALITY ASSESSMENT</span></div>
+  <div class="layout"><div>
+    <div class="card"><div class="chead"><h3>Core-run measurements</h3><p>Only sound core pieces at least 100 mm long are counted toward RQD.</p></div>
+      <div class="grid">
+        <div class="field"><label>Total Core Run Length</label><div class="input"><input id="rq-run" type="number"><span class="unit">mm</span></div></div>
+        <div class="field"><label>Pre-summed Qualifying Length <span class="optional">Optional</span></label><div class="input"><input id="rq-sum" type="number"><span class="unit">mm</span></div></div>
+        <div class="field"><label>Core Diameter <span class="optional">Record only</span></label><div class="input"><input id="rq-dia" type="number"><span class="unit">mm</span></div></div>
+        <div class="field"><label>Core Run ID</label><input id="rq-id" placeholder="BH-03 / Run 7"></div>
+      </div>
+      <hr class="sep">
+      <label>Individual core-piece lengths <span class="optional">mm, optional</span></label>
+      <textarea id="rq-pieces" placeholder="Example: 85, 132, 240, 60, 118, 330"></textarea>
+      <span class="hint">If entered, the software automatically sums pieces ≥ 100 mm and ignores the pre-summed field.</span>
+      <div class="actions"><button class="btn primary" onclick="rqdCalc()">Calculate RQD</button><button class="btn secondary" onclick="sample('rqd')">Load Sample</button></div><div class="error" id="rq-err"></div>
+    </div>
+    <details class="guide"><summary>Reference guide</summary><p>RQD is direction-dependent and does not describe joint orientation, infilling, persistence, aperture, roughness or groundwater.</p></details>
+  </div><aside><div class="card sticky"><div class="chead"><h3>RQD Result</h3></div><div class="empty" id="rq-empty"><b>No core assessment yet</b></div><div class="result" id="rq-result"><div class="badge" id="rq-badge"></div><h3 id="rq-title"></h3><p class="summary" id="rq-summary"></p><div class="metrics" id="rq-met"></div><div class="note" id="rq-note"></div></div></div></aside></div>
+</section>
+
+<section class="module" id="rmr">
+  <div class="mhead"><div><h2>Rock Mass Rating</h2><p>Dropdown-driven RMR calculation using standard component ratings.</p></div><span class="tag">BIENIAWSKI WORKFLOW</span></div>
+  <div class="layout"><div>
+    <div class="card"><div class="chead"><h3>RMR component selection</h3><p>Select descriptions. The rating is assigned automatically to prevent non-standard values.</p></div>
+      <div class="grid">
+        <div class="field"><label>Intact Rock Strength</label><select id="rm-strength"><option value="15">UCS > 250 MPa / Point load > 10 MPa</option><option value="12">UCS 100–250 MPa</option><option value="7">UCS 50–100 MPa</option><option value="4">UCS 25–50 MPa</option><option value="2">UCS 5–25 MPa</option><option value="1">UCS 1–5 MPa</option><option value="0">UCS < 1 MPa</option></select></div>
+        <div class="field"><label>RQD</label><select id="rm-rqd"><option value="20">90–100%</option><option value="17">75–90%</option><option value="13">50–75%</option><option value="8">25–50%</option><option value="3">0–25%</option></select></div>
+        <div class="field"><label>Discontinuity Spacing</label><select id="rm-space"><option value="20">> 2 m</option><option value="15">0.6–2 m</option><option value="10">0.2–0.6 m</option><option value="8">60–200 mm</option><option value="5">< 60 mm</option></select></div>
+        <div class="field"><label>Discontinuity Condition</label><select id="rm-cond"><option value="30">Very rough, unweathered, no separation</option><option value="25">Slightly rough, separation < 1 mm</option><option value="20">Slightly rough, separation < 1 mm, weathered walls</option><option value="10">Slickensided or gouge < 5 mm</option><option value="0">Soft gouge > 5 mm or continuous joints</option></select></div>
+        <div class="field"><label>Groundwater</label><select id="rm-water"><option value="15">Completely dry</option><option value="10">Damp</option><option value="7">Wet</option><option value="4">Dripping</option><option value="0">Flowing</option></select></div>
+        <div class="field"><label>Orientation Adjustment</label><select id="rm-orient"><option value="0">Very favourable / not applied</option><option value="-2">Favourable</option><option value="-5">Fair</option><option value="-10">Unfavourable</option><option value="-12">Very unfavourable</option></select></div>
+      </div>
+      <div class="actions"><button class="btn primary" onclick="rmrCalc()">Calculate RMR</button><button class="btn secondary" onclick="sample('rmr')">Load Sample</button></div>
+    </div>
+    <details class="guide"><summary>Reference guide</summary><p>RMR is empirical and project-specific. Use the exact RMR version, excavation type and orientation-adjustment table adopted by the project specification.</p></details>
+  </div><aside><div class="card sticky"><div class="chead"><h3>RMR Classification</h3></div><div class="empty" id="rm-empty"><b>Select component descriptions</b></div><div class="result" id="rm-result"><div class="badge" id="rm-badge"></div><h3 id="rm-title"></h3><p class="summary" id="rm-summary"></p><div class="metrics" id="rm-met"></div><div class="note" id="rm-note"></div></div></div></aside></div>
+</section>
+
+<section class="module" id="qsystem">
+  <div class="mhead"><div><h2>Q-System Rock-Mass Assessment</h2><p>Calculate Q-value, quality class, equivalent dimension and preliminary support note.</p></div><span class="tag">UNDERGROUND EXCAVATION</span></div>
+  <div class="layout"><div>
+    <div class="card"><div class="chead"><h3>Q-system parameters</h3></div>
+      <div class="grid three">
+        <div class="field"><label>RQD</label><div class="input"><input id="q-rqd" type="number"><span class="unit">%</span></div></div>
+        <div class="field"><label>Joint Set Number, Jn</label><select id="q-jn"><option value="1">Massive, no or few joints</option><option value="2">One joint set</option><option value="4">Two joint sets</option><option value="9">Three joint sets</option><option value="12">Four or more joint sets</option><option value="15">Crushed rock</option></select></div>
+        <div class="field"><label>Joint Roughness, Jr</label><select id="q-jr"><option value="4">Discontinuous joints</option><option value="3">Rough or irregular, undulating</option><option value="2">Smooth, undulating</option><option value="1.5">Rough or irregular, planar</option><option value="1">Smooth, planar</option><option value="0.5">Slickensided, planar</option></select></div>
+        <div class="field"><label>Joint Alteration, Ja</label><select id="q-ja"><option value="0.75">Tightly healed hard filling</option><option value="1">Unaltered joint walls</option><option value="2">Slightly altered walls</option><option value="3">Silty or sandy coating</option><option value="4">Softening clay coating</option><option value="8">Thick clay gouge</option></select></div>
+        <div class="field"><label>Joint Water, Jw</label><select id="q-jw"><option value="1">Dry excavation or minor inflow</option><option value="0.66">Medium inflow</option><option value="0.5">Large inflow or pressure</option><option value="0.33">Large inflow, severe conditions</option><option value="0.1">Exceptionally high inflow</option></select></div>
+        <div class="field"><label>Stress Reduction, SRF</label><select id="q-srf"><option value="1">Low stress, favourable</option><option value="2.5">Medium stress</option><option value="5">High stress / weakness zone</option><option value="10">Heavy squeezing or multiple weakness zones</option><option value="20">Severe squeezing or swelling</option></select></div>
+        <div class="field"><label>Excavation Span / Height</label><div class="input"><input id="q-span" type="number"><span class="unit">m</span></div></div>
+        <div class="field"><label>Excavation Support Ratio, ESR</label><input id="q-esr" type="number" value="1.3"></div>
+      </div>
+      <div class="actions"><button class="btn primary" onclick="qCalc()">Calculate Q</button><button class="btn secondary" onclick="sample('qsystem')">Load Sample</button></div><div class="error" id="q-err"></div>
+    </div>
+    <details class="guide"><summary>Reference guide</summary><p>Q = (RQD/Jn)(Jr/Ja)(Jw/SRF). Support notes here are preliminary labels, not a substitute for the Barton support chart or site observation.</p></details>
+  </div><aside><div class="card sticky"><div class="chead"><h3>Q-System Result</h3></div><div class="empty" id="q-empty"><b>Enter Q parameters</b></div><div class="result" id="q-result"><div class="badge" id="q-badge"></div><h3 id="q-title"></h3><p class="summary" id="q-summary"></p><div class="metrics" id="q-met"></div><div class="note" id="q-note"></div></div></div></aside></div>
+</section>
+
+<section class="module" id="gsi">
+  <div class="mhead"><div><h2>GSI & Generalized Hoek–Brown Parameters</h2><p>Calculate mb, s, a, rock-mass UCS and approximate deformation modulus.</p></div><span class="tag">HOEK–BROWN 2002</span></div>
+  <div class="layout"><div><div class="card"><div class="chead"><h3>Rock-mass inputs</h3></div>
+    <div class="grid">
+      <div class="field"><label>Geological Strength Index, GSI</label><div class="input"><input id="gs-gsi" type="number"><span class="unit">0–100</span></div></div>
+      <div class="field"><label>Intact Rock Constant, mi</label><input id="gs-mi" type="number"></div>
+      <div class="field"><label>Disturbance Factor, D</label><div class="input"><input id="gs-d" type="number"><span class="unit">0–1</span></div></div>
+      <div class="field"><label>Intact UCS, σci</label><div class="input"><input id="gs-ucs" type="number"><span class="unit">MPa</span></div></div>
+    </div><div class="actions"><button class="btn primary" onclick="gsiCalc()">Calculate Parameters</button><button class="btn secondary" onclick="sample('gsi')">Load Sample</button></div><div class="error" id="gs-err"></div>
+  </div><details class="guide"><summary>Reference guide</summary><p>Rock-mass UCS shown is σc = σci·sᵃ. Deformation modulus is a preliminary Hoek-Diederichs style estimate and should be calibrated with site data.</p></details></div>
+  <aside><div class="card sticky"><div class="chead"><h3>Hoek–Brown Parameters</h3></div><div class="empty" id="gs-empty"><b>Awaiting GSI inputs</b></div><div class="result" id="gs-result"><div class="badge">HB</div><h3 id="gs-title"></h3><div class="metrics" id="gs-met"></div><div class="note" id="gs-note"></div></div></div></aside></div>
+</section>
+
+<section class="module" id="point">
+  <div class="mhead"><div><h2>Point Load Strength Index</h2><p>Calculate Is, Is(50), indicative UCS range and ISRM-style strength grade.</p></div><span class="tag">ROCK INDEX TESTING</span></div>
+  <div class="layout"><div><div class="card"><div class="chead"><h3>Failure and specimen data</h3></div>
+    <div class="grid">
+      <div class="field"><label>Failure Load, P</label><div class="input"><input id="pl-p" type="number"><span class="unit">kN</span></div></div>
+      <div class="field"><label>Equivalent Diameter, De</label><div class="input"><input id="pl-de" type="number"><span class="unit">mm</span></div></div>
+      <div class="field"><label>Lower UCS Conversion Factor</label><input id="pl-low" type="number" value="20"></div>
+      <div class="field"><label>Upper UCS Conversion Factor</label><input id="pl-high" type="number" value="25"></div>
+    </div><div class="actions"><button class="btn primary" onclick="pointCalc()">Calculate Is(50)</button><button class="btn secondary" onclick="sample('point')">Load Sample</button></div><div class="error" id="pl-err"></div>
+  </div></div><aside><div class="card sticky"><div class="chead"><h3>Point Load Result</h3></div><div class="empty" id="pl-empty"><b>Enter specimen data</b></div><div class="result" id="pl-result"><div class="badge" id="pl-badge"></div><h3 id="pl-title"></h3><div class="metrics" id="pl-met"></div><div class="note" id="pl-note"></div></div></div></aside></div>
+</section>
+
+<section class="module" id="slope">
+  <div class="mhead"><div><h2>Rock Slope Kinematic Screening</h2><p>Screen planar sliding, flexural toppling and a simplified two-set wedge condition.</p></div><span class="tag">SCREENING ONLY</span></div>
+  <div class="layout"><div><div class="card"><div class="chead"><h3>Slope and discontinuity orientation</h3></div>
+    <div class="grid three">
+      <div class="field"><label>Slope Dip Direction</label><div class="input"><input id="sl-sdd" type="number"><span class="unit">°</span></div></div>
+      <div class="field"><label>Slope Dip</label><div class="input"><input id="sl-sd" type="number"><span class="unit">°</span></div></div>
+      <div class="field"><label>Friction Angle</label><div class="input"><input id="sl-phi" type="number"><span class="unit">°</span></div></div>
+      <div class="field"><label>Joint 1 Dip Direction</label><div class="input"><input id="sl-jdd" type="number"><span class="unit">°</span></div></div>
+      <div class="field"><label>Joint 1 Dip</label><div class="input"><input id="sl-jd" type="number"><span class="unit">°</span></div></div>
+      <div class="field"><label>Direction Tolerance</label><div class="input"><input id="sl-tol" type="number" value="20"><span class="unit">°</span></div></div>
+      <div class="field"><label>Joint 2 Dip Direction <span class="optional">For wedge</span></label><div class="input"><input id="sl-j2dd" type="number"><span class="unit">°</span></div></div>
+      <div class="field"><label>Joint 2 Dip <span class="optional">For wedge</span></label><div class="input"><input id="sl-j2d" type="number"><span class="unit">°</span></div></div>
+    </div><div class="actions"><button class="btn primary" onclick="slopeCalc()">Run Screening</button><button class="btn secondary" onclick="sample('slope')">Load Sample</button></div><div class="error" id="sl-err"></div>
+  </div><details class="guide"><summary>Reference guide</summary><p>This is not a stereonet analysis. It is a quick kinematic flag only. Detailed assessment must include all discontinuity sets, persistence, water, cohesion, seismic loading and three-dimensional slope geometry.</p></details></div>
+  <aside><div class="card sticky"><div class="chead"><h3>Kinematic Screening</h3></div><div class="empty" id="sl-empty"><b>Enter orientation data</b></div><div class="result" id="sl-result"><div class="badge" id="sl-badge"></div><h3 id="sl-title"></h3><p class="summary" id="sl-summary"></p><div class="metrics" id="sl-met"></div><div class="note" id="sl-note"></div></div></div></aside></div>
+</section>
+
+<section class="module" id="report">
+  <div class="mhead"><div><h2>Combined Geotechnical Report</h2><p>Latest completed soil and rock-mechanics calculations.</p></div><button class="btn primary" onclick="window.print()">Print / Save as PDF</button></div>
+  <div class="card report-controls" style="margin-bottom:16px"><div class="grid three">
+    <div class="field"><label>Project Name</label><input id="rp-project" value="Geotechnical Investigation"></div>
+    <div class="field"><label>Location / Asset</label><input id="rp-location" placeholder="Project location"></div>
+    <div class="field"><label>Prepared By</label><input id="rp-engineer" placeholder="Engineer name"></div>
+  </div><div class="actions"><button class="btn secondary" onclick="buildReport()">Refresh Report</button></div></div>
+  <article class="report">
+    <div class="rhead"><div><h2 id="rp-title">Geotechnical Investigation</h2><p>Combined Preliminary Soil and Rock Mechanics Report</p></div><div class="rlogo">GeoGround Pro v3</div></div>
+    <div class="rsec"><table><tr><th>Location / Asset</th><td id="rp-loc">Not specified</td></tr><tr><th>Prepared By</th><td id="rp-by">Not specified</td></tr><tr><th>Report Date</th><td id="rp-date"></td></tr></table></div>
+    <div id="rp-content"></div>
+    <div class="disclaimer">These results are preliminary engineering calculations. They do not replace geological mapping, laboratory verification, stereographic analysis, groundwater assessment, settlement checks, numerical modelling, design review or approval by a qualified geotechnical or rock-mechanics engineer. Always apply the governing project specification and current standards.</div>
+  </article>
+</section>
+
+</main>
+</section>
+</div>
+
+<script>
+const state={};
+const titles={
+ dashboard:["Engineering Dashboard","Integrated soil and rock mechanics workspace"],
+ soil:["USCS & AASHTO Classification","Parallel engineering soil classification"],
+ phase:["Phase Relationships","Three-phase soil calculations"],
+ compaction:["Compaction Control","Field earthwork compliance"],
+ stress:["Effective Stress","Total, pore-water and effective vertical stress"],
+ bearing:["Bearing Capacity","Preliminary Terzaghi bearing capacity check"],
+ seepage:["Seepage & Permeability","Darcy flow and hydraulic gradient"],
+ rqd:["RQD Assessment","Drill-core quality designation"],
+ rmr:["RMR Classification","Dropdown-driven rock-mass rating"],
+ qsystem:["Q-System","Underground rock-mass assessment"],
+ gsi:["GSI / Hoek–Brown","Rock-mass strength parameters"],
+ point:["Point Load Index","Index strength and indicative UCS"],
+ slope:["Rock Slope Screening","Preliminary kinematic assessment"],
+ report:["Combined Report","Consolidated soil and rock results"]
+};
+function go(id){
+ document.querySelectorAll(".module").forEach(x=>x.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x.dataset.page===id));
+ pageTitle.textContent=titles[id][0];pageSub.textContent=titles[id][1];
+ side.classList.remove("open");overlay.classList.remove("show");
+ if(id==="report")buildReport();scrollTo({top:0,behavior:"smooth"})
+}
+document.querySelectorAll(".nav").forEach(x=>x.onclick=()=>go(x.dataset.page));
+menu.onclick=()=>{side.classList.add("open");overlay.classList.add("show")};
+overlay.onclick=()=>{side.classList.remove("open");overlay.classList.remove("show")};
+
+const N=id=>{const v=document.getElementById(id).value.trim();return v===""?null:Number(v)};
+const B=id=>document.getElementById(id).checked;
+const F=(x,d=2)=>Number.isFinite(x)?x.toLocaleString("en-US",{maximumFractionDigits:d}):"—";
+const M=(a,b)=>`<div class="metric"><span>${a}</span><strong>${b}</strong></div>`;
+function err(id,msg){const e=document.getElementById(id);e.textContent=msg;e.classList.add("show")}
+function clearErr(id){document.getElementById(id).classList.remove("show")}
+function reveal(p){document.getElementById(p+"-empty").style.display="none";document.getElementById(p+"-result").classList.add("show")}
+function save(key,title,rows,note=""){state[key]={title,rows,note}}
+function guideText(t){return beginner.checked?t:""}
+
+function sample(type){
+ const sets={
+  soil:{"s-p4":92,"s-p10":82,"s-p40":66,"s-p200":48,"s-ll":38,"s-pl":22,"s-d10":"","s-d30":"","s-d60":""},
+  soilNP:{"s-p4":98,"s-p10":93,"s-p40":68,"s-p200":6,"s-ll":"","s-pl":"","s-d10":0.18,"s-d30":0.5,"s-d60":1.4},
+  phase:{"ph-g":18.6,"ph-w":14,"ph-gs":2.68,"ph-gw":9.81},
+  compaction:{"co-g":20.1,"co-w":11.5,"co-max":19,"co-target":95,"co-omc":12},
+  stress:{"st-z":8,"st-gm":18,"st-gs":20,"st-wt":3,"st-gw":9.81,"st-q":15},
+  bearing:{"bc-b":2,"bc-df":1.2,"bc-c":25,"bc-phi":28,"bc-g":18.5,"bc-fs":3},
+  seepage:{"sp-k":0.00001,"sp-dh":1.5,"sp-l":8,"sp-a":12},
+  rqd:{"rq-run":1500,"rq-sum":"","rq-dia":54,"rq-id":"BH-03 / Run 7","rq-pieces":"85, 132, 240, 60, 118, 330, 55, 210"},
+  gsi:{"gs-gsi":55,"gs-mi":12,"gs-d":0.5,"gs-ucs":85},
+  point:{"pl-p":18,"pl-de":48,"pl-low":20,"pl-high":25},
+  slope:{"sl-sdd":135,"sl-sd":62,"sl-jdd":142,"sl-jd":42,"sl-phi":30,"sl-tol":20,"sl-j2dd":210,"sl-j2d":55}
+ };
+ Object.entries(sets[type]||{}).forEach(([k,v])=>document.getElementById(k).value=v);
+ if(type==="soilNP"){document.getElementById("s-np").checked=true;document.getElementById("s-org").checked=false;document.getElementById("s-peat").checked=false}
+}
+
+function soilCalc(){
+ clearErr("s-err");
+ const d={p4:N("s-p4"),p10:N("s-p10"),p40:N("s-p40"),f:N("s-p200"),ll:N("s-ll"),pl:N("s-pl"),d10:N("s-d10"),d30:N("s-d30"),d60:N("s-d60"),np:B("s-np"),org:B("s-org"),peat:B("s-peat")};
+ if(d.peat){
+  document.getElementById("s-uscs").textContent="PT";document.getElementById("s-uname").textContent="Peat / highly organic soil";
+  document.getElementById("s-aashto").textContent="Not typical";document.getElementById("s-rating").textContent="Unsuitable without special evaluation";
+  document.getElementById("s-met").innerHTML=M("USCS Special Group","PT")+M("Road Subgrade","Problematic")+M("PI","Not used")+M("GI","Not applicable");
+  document.getElementById("s-logic").innerHTML="<li>Highly organic soil flag selected.</li><li>Peat is not treated as a normal mineral soil for pavement or foundation screening.</li>";
+  document.getElementById("s-note").textContent="Organic and peat soils require specialist evaluation, removal, replacement, improvement or project-specific treatment.";
+  reveal("s");save("soil","Soil Classification",[["USCS","PT"],["Description","Peat / highly organic soil"],["Engineering Note","Special evaluation required"]]);return;
+ }
+ if([d.p4,d.p10,d.p40,d.f].some(v=>v===null||v<0||v>100)||!(d.p4>=d.p10&&d.p10>=d.p40&&d.p40>=d.f))return err("s-err","Enter valid sieve percentages satisfying No. 4 ≥ No. 10 ≥ No. 40 ≥ No. 200.");
+ if(!d.np && (d.ll===null||d.pl===null||d.ll<0||d.pl<0||d.pl>d.ll))return err("s-err","Enter valid Atterberg limits with PL ≤ LL, or select Nonplastic fines.");
+ const pi=d.np?0:d.ll-d.pl,a=d.np?null:.73*(d.ll-20),logic=[];let uscs,cu=null,cc=null,desc="";
+ if(d.org){
+  uscs=d.ll<50?"OL":"OH";desc=d.ll<50?"Organic clay or organic silt of low plasticity":"Organic clay or organic silt of high plasticity";logic.push("Organic soil flag selected; mineral-soil classification is not appropriate without organic-content evidence.");
+ }else if(d.f>=50){
+  const clay=!d.np && pi>7 && pi>a;
+  uscs=d.np?"ML":d.ll<50?(clay?"CL":pi>=4&&pi<=7&&pi>=a?"CL-ML":"ML"):(clay?"CH":"MH");
+  desc={CL:"Lean clay",ML:"Silt",CH:"Fat clay",MH:"Elastic silt","CL-ML":"Silty clay"}[uscs];logic.push("At least 50% passes the No. 200 sieve; the soil is fine-grained.");
+ }else{
+  const coarse=100-d.f,gravel=100-d.p4,pre=gravel/coarse>0.5?"G":"S";let grad="";
+  if(d.d10>0&&d.d30>=d.d10&&d.d60>=d.d30){cu=d.d60/d.d10;cc=d.d30*d.d30/(d.d10*d.d60);grad=((pre==="G"?cu>=4:cu>=6)&&cc>=1&&cc<=3)?"W":"P"}else grad="?";
+  const suffix=d.np?"M":(!d.np&&pi>7&&pi>a?"C":"M");
+  uscs=d.f<=5?pre+grad:d.f<12?`${pre}${grad}-${pre}${suffix}`:pre+suffix;
+  desc={GW:"Well-graded gravel",GP:"Poorly graded gravel",GM:"Silty gravel",GC:"Clayey gravel",SW:"Well-graded sand",SP:"Poorly graded sand",SM:"Silty sand",SC:"Clayey sand"}[uscs]||"Dual or incomplete coarse-grained soil symbol";
+  logic.push("Less than 50% passes the No. 200 sieve; the soil is coarse-grained.");
+ }
+ let ag;
+ if(d.f<=35){
+  if(d.p10<=50&&d.p40<=30&&d.f<=15&&pi<=6)ag="A-1-a";
+  else if(d.p40<=50&&d.f<=25&&pi<=6)ag="A-1-b";
+  else if(d.p40>50&&d.f<=10&&d.np)ag="A-3";
+  else if(pi<=10&&(d.np||d.ll<=40))ag="A-2-4";else if(pi<=10)ag="A-2-5";else if(d.ll<=40)ag="A-2-6";else ag="A-2-7";
+ }else{
+  if(pi<=10&&(d.np||d.ll<=40))ag="A-4";else if(pi<=10)ag="A-5";else if(d.ll<=40)ag="A-6";else ag=pi<=d.ll-30?"A-7-5":"A-7-6";
+ }
+ const LL=d.np?0:d.ll,A=Math.min(40,Math.max(0,d.f-35)),BB=Math.min(20,Math.max(0,LL-40)),C=Math.min(40,Math.max(0,d.f-15)),D=Math.min(20,Math.max(0,pi-10));
+ const gi=Math.max(0,Math.min(20,Math.round(A*(.2+.005*BB)+.01*C*D)));
+ const rating=/A-1|A-3/.test(ag)?"Excellent to good":/A-2/.test(ag)?"Good to fair":/A-4|A-5/.test(ag)?"Fair to poor":"Poor";
+ document.getElementById("s-uscs").textContent=uscs;document.getElementById("s-uname").textContent=desc;
+ document.getElementById("s-aashto").textContent=`${ag} (${gi})`;document.getElementById("s-rating").textContent=rating;
+ document.getElementById("s-met").innerHTML=M("Fines",F(d.f,1)+"%")+M("PI",d.np?"NP":F(pi,1))+M("A-line",d.np?"—":F(a,1))+M("Group Index",gi)+M("Cu",F(cu))+M("Cc",F(cc));
+ logic.push(`${d.f<=35?"Granular":"Silt-clay"} AASHTO group; Group Index = ${gi}.`);
+ document.getElementById("s-logic").innerHTML=logic.map(x=>`<li>${x}</li>`).join("");
+ document.getElementById("s-note").textContent=guideText("Beginner note: the USCS symbol describes engineering behaviour; the AASHTO group is most useful for pavement subgrade screening. ")+(uscs.includes("?")?"D10, D30 and D60 are needed to complete the clean coarse-grained gradation symbol.":"Verify boundary cases against the governing standard.");
+ reveal("s");save("soil","Soil Classification",[["USCS",uscs],["Description",desc],["AASHTO",`${ag} (${gi})`],["Subgrade Rating",rating],["PI",d.np?"NP":F(pi,1)]])
+}
+
+function phaseCalc(){
+ clearErr("ph-err");const g=N("ph-g"),w=N("ph-w"),gs=N("ph-gs"),gw=N("ph-gw");
+ if([g,w,gs,gw].some(v=>v===null||v<=0))return err("ph-err","Enter positive values for every input.");
+ const gd=g/(1+w/100),e=gs*gw/gd-1,n=e/(1+e),sr=(w/100)*gs/e,gsat=gw*(gs+e)/(1+e),gsub=gsat-gw;
+ if(e<=0)return err("ph-err","The inputs produce a nonphysical void ratio.");
+ document.getElementById("ph-met").innerHTML=M("Dry Unit Weight",F(gd)+" kN/m³")+M("Void Ratio",F(e,3))+M("Porosity",F(n*100,1)+"%")+M("Saturation",F(sr*100,1)+"%")+M("Saturated Unit Weight",F(gsat)+" kN/m³")+M("Submerged Unit Weight",F(gsub)+" kN/m³");
+ const note=document.getElementById("ph-note");note.textContent=sr>1?"Calculated saturation exceeds 100%; check unit weight, water content and Gs.":guideText("Beginner note: void ratio and saturation describe how much void space exists and how much of it is filled with water.")+" Calculated using consistent SI units.";note.className="note "+(sr>1?"bad":"good");
+ reveal("ph");save("phase","Soil Phase Relationships",[["Dry Unit Weight",F(gd)+" kN/m³"],["Void Ratio",F(e,3)],["Porosity",F(n*100,1)+"%"],["Degree of Saturation",F(sr*100,1)+"%"],["Saturated Unit Weight",F(gsat)+" kN/m³"]])
+}
+
+function compCalc(){
+ clearErr("co-err");const g=N("co-g"),w=N("co-w"),mx=N("co-max"),t=N("co-target"),omc=N("co-omc");
+ if([g,w,mx,t].some(v=>v===null||v<=0))return err("co-err","Enter positive field, Proctor and specification values.");
+ const gd=g/(1+w/100),rc=100*gd/mx,pass=rc>=t,dm=omc===null?null:w-omc;
+ document.getElementById("co-badge").textContent=F(rc,1)+"%";document.getElementById("co-title").textContent=pass?"Requirement satisfied":"Requirement not satisfied";
+ document.getElementById("co-met").innerHTML=M("Field γd",F(gd)+" kN/m³")+M("Relative Compaction",F(rc,1)+"%")+M("Specified Minimum",F(t,1)+"%")+M("Margin",F(rc-t,1)+"%")+M("Moisture vs OMC",dm===null?"—":(dm>=0?"+":"")+F(dm,1)+"%");
+ const note=document.getElementById("co-note");note.textContent=(pass?"The entered result meets the specified minimum.":"The field dry unit weight is below the acceptance threshold.")+" "+guideText("Beginner note: if compaction fails, check moisture first before simply adding more roller passes.");note.className="note "+(pass?"good":"bad");
+ reveal("co");save("compaction","Compaction Control",[["Field Dry Unit Weight",F(gd)+" kN/m³"],["Relative Compaction",F(rc,1)+"%"],["Specified Minimum",F(t,1)+"%"],["Status",pass?"Pass":"Fail"]])
+}
+
+function stressCalc(){
+ clearErr("st-err");const z=N("st-z"),gm=N("st-gm"),gs=N("st-gs"),wt=N("st-wt"),gw=N("st-gw"),q=N("st-q")||0;
+ if([z,gm,gs,wt,gw].some(v=>v===null||v<0)||z===0||gm===0||gs===0||gw===0)return err("st-err","Enter positive depths and unit weights. Water table depth may be zero at the ground surface.");
+ const above=Math.min(z,wt),below=Math.max(0,z-wt),sigma=q+above*gm+below*gs,u=below*gw,eff=sigma-u;
+ document.getElementById("st-met").innerHTML=M("Total Vertical Stress, σv",F(sigma)+" kPa")+M("Pore Water Pressure, u",F(u)+" kPa")+M("Effective Stress, σ′v",F(eff)+" kPa")+M("Depth Below Water Table",F(below,2)+" m");
+ document.getElementById("st-note").textContent=guideText("Beginner note: effective stress controls strength and settlement more directly than total stress in saturated soil. ")+"Layered profiles should be computed by summing each layer's contribution.";
+ reveal("st");save("stress","Effective Stress",[["Total Vertical Stress",F(sigma)+" kPa"],["Pore Water Pressure",F(u)+" kPa"],["Effective Vertical Stress",F(eff)+" kPa"],["Depth",F(z,2)+" m"]])
+}
+
+function bearingCalc(){
+ clearErr("bc-err");const type=document.getElementById("bc-type").value,Bw=N("bc-b"),Df=N("bc-df"),c=N("bc-c"),phi=N("bc-phi"),g=N("bc-g"),fs=N("bc-fs");
+ if([Bw,Df,c,phi,g,fs].some(v=>v===null||v<0)||Bw<=0||g<=0||fs<=0||phi>=45)return err("bc-err","Enter valid positive inputs. This simple Terzaghi module expects φ′ below 45°.");
+ const rad=phi*Math.PI/180,Nq=Math.exp(Math.PI*Math.tan(rad))*Math.pow(Math.tan(Math.PI/4+rad/2),2),Nc=phi===0?5.7:(Nq-1)/Math.tan(rad),Ng=phi===0?0:2*(Nq+1)*Math.tan(rad);
+ let sc=1,sq=1,sg=1;if(type==="square"){sc=1.3;sg=.8}else if(type==="circular"){sc=1.3;sg=.6}
+ const q=g*Df,qu=sc*c*Nc+sq*q*Nq+0.5*sg*g*Bw*Ng,qa=qu/fs;
+ document.getElementById("bc-badge").textContent=F(qa,0)+" kPa";document.getElementById("bc-title").textContent="Allowable bearing pressure";
+ document.getElementById("bc-met").innerHTML=M("Ultimate Capacity, qult",F(qu)+" kPa")+M("Allowable Capacity, qall",F(qa)+" kPa")+M("Nc",F(Nc,2))+M("Nq",F(Nq,2))+M("Nγ",F(Ng,2))+M("Surcharge q",F(q)+" kPa");
+ document.getElementById("bc-note").textContent="Preliminary Terzaghi check only. Settlement, groundwater, eccentricity, inclined loading, local shear and layered soils must be checked separately.";
+ reveal("bc");save("bearing","Bearing Capacity",[["Foundation Type",type],["Ultimate Bearing Capacity",F(qu)+" kPa"],["Allowable Bearing Capacity",F(qa)+" kPa"],["Factor of Safety",F(fs,1)]])
+}
+
+function seepCalc(){
+ clearErr("sp-err");const k=N("sp-k"),dh=N("sp-dh"),L=N("sp-l"),A=N("sp-a");
+ if([k,dh,L,A].some(v=>v===null||v<=0))return err("sp-err","Enter positive seepage parameters.");
+ const i=dh/L,q=k*i*A;
+ document.getElementById("sp-met").innerHTML=M("Hydraulic Gradient, i",F(i,4))+M("Flow Rate, q",F(q,8)+" m³/s")+M("Flow Rate",F(q*86400,4)+" m³/day")+M("Darcy Velocity",F(k*i,8)+" m/s");
+ document.getElementById("sp-note").textContent="Use Darcy's law only for laminar flow in saturated soil. For piping checks, compare hydraulic gradient with the critical gradient using soil-specific parameters.";
+ reveal("sp");save("seepage","Seepage & Permeability",[["Hydraulic Conductivity",F(k,8)+" m/s"],["Hydraulic Gradient",F(i,4)],["Flow Rate",F(q,8)+" m³/s"],["Daily Flow",F(q*86400,4)+" m³/day"]])
+}
+
+function rqdCalc(){
+ clearErr("rq-err");const run=N("rq-run"),dia=N("rq-dia");let sum=N("rq-sum"),pieceText=document.getElementById("rq-pieces").value.trim(),pieces=[];
+ if(pieceText){pieces=pieceText.split(/[,;\n ]+/).map(Number).filter(x=>Number.isFinite(x));sum=pieces.filter(x=>x>=100).reduce((a,b)=>a+b,0)}
+ if(run===null||sum===null||run<=0||sum<0||sum>run)return err("rq-err","Qualifying-piece length must be between zero and the total core-run length.");
+ const r=100*sum/run;let q=r<25?"Very poor":r<50?"Poor":r<75?"Fair":r<90?"Good":"Excellent";
+ document.getElementById("rq-badge").textContent=F(r,1)+"%";document.getElementById("rq-title").textContent=q+" rock quality";
+ document.getElementById("rq-summary").textContent=document.getElementById("rq-id").value||"Core run";
+ document.getElementById("rq-met").innerHTML=M("Total Run",F(run,0)+" mm")+M("Qualifying Length",F(sum,0)+" mm")+M("Pieces Entered",pieces.length||"—")+M("Core Diameter",dia?F(dia,1)+" mm":"—")+M("RQD",F(r,1)+"%");
+ document.getElementById("rq-note").textContent=guideText("Beginner note: RQD is useful but incomplete; a high RQD rock mass may still be unstable if joint orientation is unfavourable. ")+"Count only sound pieces separated by natural discontinuities.";
+ reveal("rq");save("rqd","Rock Quality Designation",[["Core Run",document.getElementById("rq-id").value||"Not specified"],["RQD",F(r,1)+"%"],["Quality",q],["Core Diameter",dia?F(dia,1)+" mm":"Not recorded"]])
+}
+
+function rmrCalc(){
+ const vals=["rm-strength","rm-rqd","rm-space","rm-cond","rm-water"].map(id=>Number(document.getElementById(id).value)),o=Number(document.getElementById("rm-orient").value);
+ const basic=vals.reduce((a,b)=>a+b,0),adj=Math.max(0,Math.min(100,basic+o));
+ let cls,desc;if(adj>80){cls="Class I";desc="Very good rock"}else if(adj>60){cls="Class II";desc="Good rock"}else if(adj>40){cls="Class III";desc="Fair rock"}else if(adj>20){cls="Class IV";desc="Poor rock"}else{cls="Class V";desc="Very poor rock"}
+ document.getElementById("rm-badge").textContent=F(adj,0);document.getElementById("rm-title").textContent=`${cls} · ${desc}`;
+ document.getElementById("rm-summary").textContent="Adjusted RMR based on selected component descriptions.";
+ document.getElementById("rm-met").innerHTML=M("Basic RMR",F(basic,0))+M("Orientation Adjustment",F(o,0))+M("Adjusted RMR",F(adj,0))+M("Class",cls);
+ document.getElementById("rm-note").textContent=guideText("Beginner note: RMR improves as the rock is stronger, less fractured, drier and better oriented. ")+"Use the project-specified RMR edition and excavation-specific orientation table.";
+ reveal("rm");save("rmr","Rock Mass Rating",[["Basic RMR",F(basic,0)],["Orientation Adjustment",F(o,0)],["Adjusted RMR",F(adj,0)],["Rock Mass Class",`${cls} · ${desc}`]])
+}
+
+function qCalc(){
+ clearErr("q-err");const r=N("q-rqd"),jn=Number(document.getElementById("q-jn").value),jr=Number(document.getElementById("q-jr").value),ja=Number(document.getElementById("q-ja").value),jw=Number(document.getElementById("q-jw").value),srf=Number(document.getElementById("q-srf").value),span=N("q-span"),esr=N("q-esr");
+ if([r,span,esr].some(v=>v===null||v<=0)||r>100)return err("q-err","Enter RQD from 0 to 100 and positive span and ESR.");
+ const q=(r/jn)*(jr/ja)*(jw/srf),de=span/esr;let quality;
+ if(q<.001)quality="Exceptionally poor";else if(q<.01)quality="Extremely poor";else if(q<.1)quality="Very poor";else if(q<1)quality="Poor";else if(q<4)quality="Fair";else if(q<10)quality="Good";else if(q<40)quality="Very good";else if(q<100)quality="Extremely good";else quality="Exceptionally good";
+ const support=q<1?"Systematic bolting with fibre-reinforced shotcrete likely required":q<4?"Systematic bolting and shotcrete commonly considered":q<10?"Spot bolting or light systematic support may be considered":"Generally light support, subject to span and observed ground response";
+ document.getElementById("q-badge").textContent=F(q,3);document.getElementById("q-title").textContent=quality+" rock mass";
+ document.getElementById("q-summary").textContent=support;
+ document.getElementById("q-met").innerHTML=M("Q-value",F(q,3))+M("RQD / Jn",F(r/jn,3))+M("Jr / Ja",F(jr/ja,3))+M("Jw / SRF",F(jw/srf,3))+M("Equivalent Dimension",F(de,2)+" m");
+ document.getElementById("q-note").textContent="Support note is preliminary. Use the current Q support chart, construction method, excavation purpose and geological observations.";
+ reveal("q");save("qsystem","Q-System Assessment",[["Q-value",F(q,3)],["Rock Mass Quality",quality],["Equivalent Dimension",F(de,2)+" m"],["Preliminary Support Note",support]])
+}
+
+function gsiCalc(){
+ clearErr("gs-err");const g=N("gs-gsi"),mi=N("gs-mi"),d=N("gs-d"),ucs=N("gs-ucs");
+ if(g===null||g<0||g>100||mi===null||mi<=0||d===null||d<0||d>1||ucs===null||ucs<=0)return err("gs-err","Use GSI from 0–100, D from 0–1, and positive mi and σci.");
+ const mb=mi*Math.exp((g-100)/(28-14*d)),s=Math.exp((g-100)/(9-3*d)),a=.5+(Math.exp(-g/15)-Math.exp(-20/3))/6,sc=ucs*Math.pow(s,a);
+ const em=(1-d/2)*Math.sqrt(ucs/100)*Math.pow(10,(g-10)/40);
+ let desc=g<20?"Very poor rock mass":g<40?"Poor rock mass":g<60?"Fair rock mass":g<80?"Good rock mass":"Very good rock mass";
+ document.getElementById("gs-title").textContent=desc;
+ document.getElementById("gs-met").innerHTML=M("mb",F(mb,4))+M("s",F(s,6))+M("a",F(a,4))+M("Rock-Mass UCS, σc",F(sc,3)+" MPa")+M("Approx. Deformation Modulus, Em",F(em,2)+" GPa")+M("Disturbance Factor, D",F(d,2));
+ document.getElementById("gs-note").textContent="σc is the zero-confinement rock-mass compressive strength. Em is a preliminary empirical estimate and should be calibrated with field or lab deformation data.";
+ reveal("gs");save("gsi","GSI / Hoek–Brown Parameters",[["GSI",F(g,0)],["mi",F(mi,2)],["mb",F(mb,4)],["s",F(s,6)],["a",F(a,4)],["Rock-Mass UCS σc",F(sc,3)+" MPa"],["Approx. Em",F(em,2)+" GPa"]])
+}
+
+function pointCalc(){
+ clearErr("pl-err");const p=N("pl-p"),de=N("pl-de"),lo=N("pl-low"),hi=N("pl-high");
+ if([p,de,lo,hi].some(v=>v===null||v<=0)||hi<lo)return err("pl-err","Enter positive values and an upper conversion factor not less than the lower factor.");
+ const is=1000*p/(de*de),factor=Math.pow(de/50,.45),is50=is*factor,u1=lo*is50,u2=hi*is50;
+ let cls=is50<.03?"Extremely low":is50<.1?"Very low":is50<.3?"Low":is50<1?"Medium":is50<3?"High":is50<10?"Very high":"Extremely high";
+ document.getElementById("pl-badge").textContent=F(is50,2);document.getElementById("pl-title").textContent=cls+" point-load strength";
+ document.getElementById("pl-met").innerHTML=M("Uncorrected Is",F(is,3)+" MPa")+M("Size Factor",F(factor,3))+M("Is(50)",F(is50,3)+" MPa")+M("Indicative UCS Range",`${F(u1,1)}–${F(u2,1)} MPa`);
+ document.getElementById("pl-note").textContent=guideText("Beginner note: point-load testing is fast, but UCS from Is(50) is only a correlation. ")+"Use project-specific correlations where possible.";
+ reveal("pl");save("point","Point Load Strength",[["Failure Load",F(p,2)+" kN"],["Equivalent Diameter",F(de,1)+" mm"],["Is(50)",F(is50,3)+" MPa"],["Indicative UCS Range",`${F(u1,1)}–${F(u2,1)} MPa`],["Strength Description",cls]])
+}
+
+function adiff(a,b){let d=Math.abs(a-b)%360;return d>180?360-d:d}
+function slopeCalc(){
+ clearErr("sl-err");const sdd=N("sl-sdd"),sd=N("sl-sd"),jdd=N("sl-jdd"),jd=N("sl-jd"),phi=N("sl-phi"),tol=N("sl-tol"),j2dd=N("sl-j2dd"),j2d=N("sl-j2d");
+ if([sdd,sd,jdd,jd,phi,tol].some(v=>v===null)||sdd<0||sdd>=360||jdd<0||jdd>=360||sd<=0||sd>=90||jd<=0||jd>=90||phi<0||phi>=90)return err("sl-err","Use valid orientations: dip directions 0–360°, dips 0–90° and friction angle 0–90°.");
+ const diff=adiff(sdd,jdd),planar=diff<=tol&&jd>phi&&jd<sd,opposite=adiff((sdd+180)%360,jdd),toppling=opposite<=tol&&(90-jd)<(sd-phi);
+ let wedge=false;if(j2dd!==null&&j2d!==null){const avgDir=(jdd+j2dd)/2%360,avgDip=Math.min(jd,j2d);wedge=adiff(sdd,avgDir)<=tol&&avgDip>phi&&avgDip<sd}
+ let mode=planar?"Planar sliding possible":wedge?"Wedge sliding possible":toppling?"Flexural toppling possible":"No selected mode identified";
+ document.getElementById("sl-badge").textContent=planar?"PLANAR":wedge?"WEDGE":toppling?"TOPPLE":"CLEAR";
+ document.getElementById("sl-title").textContent=mode;
+ document.getElementById("sl-summary").textContent=planar?"Joint 1 approximately daylights in the slope face and dips more steeply than friction.":wedge?"The two-set simplified wedge screen is satisfied. Use stereonet analysis for confirmation.":toppling?"Joint 1 satisfies the simplified flexural-toppling screen.":"The entered set does not satisfy the simplified screening rules.";
+ document.getElementById("sl-met").innerHTML=M("Face Direction Difference",F(diff,1)+"°")+M("Opposite-Face Difference",F(opposite,1)+"°")+M("Joint 1 Dip",F(jd,1)+"°")+M("Friction Angle",F(phi,1)+"°")+M("Wedge Screen",wedge?"Possible":"Not flagged");
+ const note=document.getElementById("sl-note");note.textContent="This is not a stereonet or stability analysis. Check all discontinuity sets, wedges, persistence, cohesion, water pressure, seismic loading and slope geometry.";note.className="note "+((planar||wedge||toppling)?"bad":"");
+ reveal("sl");save("slope","Rock Slope Screening",[["Screening Result",mode],["Slope Orientation",`${F(sdd,0)}° / ${F(sd,0)}°`],["Joint 1 Orientation",`${F(jdd,0)}° / ${F(jd,0)}°`],["Friction Angle",F(phi,1)+"°"]])
+}
+
+function buildReport(){
+ document.getElementById("rp-title").textContent=document.getElementById("rp-project").value||"Geotechnical Investigation";
+ document.getElementById("rp-loc").textContent=document.getElementById("rp-location").value||"Not specified";
+ document.getElementById("rp-by").textContent=document.getElementById("rp-engineer").value||"Not specified";
+ document.getElementById("rp-date").textContent=new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"long",year:"numeric"});
+ const arr=Object.values(state);
+ document.getElementById("rp-content").innerHTML=arr.length?arr.map(x=>`<section class="rsec"><h3>${x.title}</h3><table>${x.rows.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>${x.note?`<div class="note">${x.note}</div>`:""}</section>`).join(""):`<div class="empty"><b>No completed calculations</b><p>Complete one or more modules and refresh the report.</p></div>`
+}
+buildReport();
+</script>
+</body>
+</html>
