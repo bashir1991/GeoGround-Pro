@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use GeoGround Pro in research or teaching, please cite the repository release."
+title: "GeoGround Pro"
+type: software
+authors:
+  - family-names: "Torkashvand"
+    given-names: "Bashir"
+version: "0.1.0"
+license: Apache-2.0
+abstract: "An open geotechnical engineering workspace for preliminary soil mechanics and rock mechanics calculations."
