@@ -7,6 +7,12 @@ GeoGround Pro brings common preliminary soil and rock mechanics workflows into o
 > **Project status: prototype / validation required.**
 > The presence of a calculation in this application does not mean that it has been independently verified for design use. Do not use outputs as the sole basis for construction, foundation design, slope design, support selection, or other safety-critical decisions.
 
+## Live site
+
+Try the current build in your browser: <https://bashir1991.github.io/GeoGround-Pro/>
+
+The live site is published with GitHub Pages from `index.html` on `main` (see [`.github/workflows/pages.yml`](.github/workflows/pages.yml)). The prototype copy in `prototype/` is kept identical to `index.html`.
+
 ## Current prototype
 
 The original v3 HTML prototype is preserved in [`prototype/GeoGround-Pro-v3.html`](prototype/GeoGround-Pro-v3.html).

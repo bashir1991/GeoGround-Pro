@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GeoGround Pro v3 | Soil & Rock Mechanics Engineering Platform</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23102b2d'/%3E%3Cpath d='M32 11 54 22 32 33 10 22Z' fill='%23087f73'/%3E%3Cpath d='M10 32l22 11 22-11M10 42l22 11 22-11' fill='none' stroke='%2367e0cf' stroke-width='4.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{
@@ -460,7 +461,7 @@ const N=id=>{const v=document.getElementById(id).value.trim();return v===""?null
 const B=id=>document.getElementById(id).checked;
 const F=(x,d=2)=>Number.isFinite(x)?x.toLocaleString("en-US",{maximumFractionDigits:d}):"—";
 const M=(a,b)=>`<div class="metric"><span>${a}</span><strong>${b}</strong></div>`;
-function err(id,msg){const e=document.getElementById(id);e.textContent=msg;e.classList.add("show")}
+function err(id,msg){const p=id.split("-")[0],r=document.getElementById(p+"-result"),em=document.getElementById(p+"-empty");if(r)r.classList.remove("show");if(em)em.style.display="";const e=document.getElementById(id);e.textContent=msg;e.classList.add("show")}
 function clearErr(id){document.getElementById(id).classList.remove("show")}
 function reveal(p){document.getElementById(p+"-empty").style.display="none";document.getElementById(p+"-result").classList.add("show")}
 function save(key,title,rows,note=""){state[key]={title,rows,note}}
@@ -471,17 +472,19 @@ function sample(type){
   soil:{"s-p4":92,"s-p10":82,"s-p40":66,"s-p200":48,"s-ll":38,"s-pl":22,"s-d10":"","s-d30":"","s-d60":""},
   soilNP:{"s-p4":98,"s-p10":93,"s-p40":68,"s-p200":6,"s-ll":"","s-pl":"","s-d10":0.18,"s-d30":0.5,"s-d60":1.4},
   phase:{"ph-g":18.6,"ph-w":14,"ph-gs":2.68,"ph-gw":9.81},
-  compaction:{"co-g":20.1,"co-w":11.5,"co-max":19,"co-target":95,"co-omc":12},
+  compaction:{"co-g":20.3,"co-w":11.5,"co-max":19,"co-target":95,"co-omc":12},
   stress:{"st-z":8,"st-gm":18,"st-gs":20,"st-wt":3,"st-gw":9.81,"st-q":15},
   bearing:{"bc-b":2,"bc-df":1.2,"bc-c":25,"bc-phi":28,"bc-g":18.5,"bc-fs":3},
   seepage:{"sp-k":0.00001,"sp-dh":1.5,"sp-l":8,"sp-a":12},
   rqd:{"rq-run":1500,"rq-sum":"","rq-dia":54,"rq-id":"BH-03 / Run 7","rq-pieces":"85, 132, 240, 60, 118, 330, 55, 210"},
+  rmr:{"rm-strength":"7","rm-rqd":"13","rm-space":"10","rm-cond":"25","rm-water":"10","rm-orient":"-5"},
+  qsystem:{"q-rqd":62,"q-jn":"4","q-jr":"2","q-ja":"2","q-jw":"0.66","q-srf":"2.5","q-span":10,"q-esr":1.3},
   gsi:{"gs-gsi":55,"gs-mi":12,"gs-d":0.5,"gs-ucs":85},
   point:{"pl-p":18,"pl-de":48,"pl-low":20,"pl-high":25},
   slope:{"sl-sdd":135,"sl-sd":62,"sl-jdd":142,"sl-jd":42,"sl-phi":30,"sl-tol":20,"sl-j2dd":210,"sl-j2d":55}
  };
  Object.entries(sets[type]||{}).forEach(([k,v])=>document.getElementById(k).value=v);
- if(type==="soilNP"){document.getElementById("s-np").checked=true;document.getElementById("s-org").checked=false;document.getElementById("s-peat").checked=false}
+ if(type==="soil"||type==="soilNP"){document.getElementById("s-np").checked=type==="soilNP";document.getElementById("s-org").checked=false;document.getElementById("s-peat").checked=false}
 }
 
 function soilCalc(){
@@ -509,7 +512,7 @@ function soilCalc(){
   if(d.d10>0&&d.d30>=d.d10&&d.d60>=d.d30){cu=d.d60/d.d10;cc=d.d30*d.d30/(d.d10*d.d60);grad=((pre==="G"?cu>=4:cu>=6)&&cc>=1&&cc<=3)?"W":"P"}else grad="?";
   const suffix=d.np?"M":(!d.np&&pi>7&&pi>a?"C":"M");
   uscs=d.f<=5?pre+grad:d.f<12?`${pre}${grad}-${pre}${suffix}`:pre+suffix;
-  desc={GW:"Well-graded gravel",GP:"Poorly graded gravel",GM:"Silty gravel",GC:"Clayey gravel",SW:"Well-graded sand",SP:"Poorly graded sand",SM:"Silty sand",SC:"Clayey sand"}[uscs]||"Dual or incomplete coarse-grained soil symbol";
+  desc={GW:"Well-graded gravel",GP:"Poorly graded gravel",GM:"Silty gravel",GC:"Clayey gravel",SW:"Well-graded sand",SP:"Poorly graded sand",SM:"Silty sand",SC:"Clayey sand","GW-GM":"Well-graded gravel with silt","GW-GC":"Well-graded gravel with clay","GP-GM":"Poorly graded gravel with silt","GP-GC":"Poorly graded gravel with clay","SW-SM":"Well-graded sand with silt","SW-SC":"Well-graded sand with clay","SP-SM":"Poorly graded sand with silt","SP-SC":"Poorly graded sand with clay"}[uscs]||"Coarse-grained soil with incomplete gradation data";
   logic.push("Less than 50% passes the No. 200 sieve; the soil is coarse-grained.");
  }
  let ag;
@@ -535,7 +538,7 @@ function soilCalc(){
 
 function phaseCalc(){
  clearErr("ph-err");const g=N("ph-g"),w=N("ph-w"),gs=N("ph-gs"),gw=N("ph-gw");
- if([g,w,gs,gw].some(v=>v===null||v<=0))return err("ph-err","Enter positive values for every input.");
+ if([g,gs,gw].some(v=>v===null||v<=0)||w===null||w<0)return err("ph-err","Enter positive unit weights and Gs; water content must be zero or greater.");
  const gd=g/(1+w/100),e=gs*gw/gd-1,n=e/(1+e),sr=(w/100)*gs/e,gsat=gw*(gs+e)/(1+e),gsub=gsat-gw;
  if(e<=0)return err("ph-err","The inputs produce a nonphysical void ratio.");
  document.getElementById("ph-met").innerHTML=M("Dry Unit Weight",F(gd)+" kN/m³")+M("Void Ratio",F(e,3))+M("Porosity",F(n*100,1)+"%")+M("Saturation",F(sr*100,1)+"%")+M("Saturated Unit Weight",F(gsat)+" kN/m³")+M("Submerged Unit Weight",F(gsub)+" kN/m³");
@@ -610,7 +613,7 @@ function qCalc(){
  clearErr("q-err");const r=N("q-rqd"),jn=Number(document.getElementById("q-jn").value),jr=Number(document.getElementById("q-jr").value),ja=Number(document.getElementById("q-ja").value),jw=Number(document.getElementById("q-jw").value),srf=Number(document.getElementById("q-srf").value),span=N("q-span"),esr=N("q-esr");
  if([r,span,esr].some(v=>v===null||v<=0)||r>100)return err("q-err","Enter RQD from 0 to 100 and positive span and ESR.");
  const q=(r/jn)*(jr/ja)*(jw/srf),de=span/esr;let quality;
- if(q<.001)quality="Exceptionally poor";else if(q<.01)quality="Extremely poor";else if(q<.1)quality="Very poor";else if(q<1)quality="Poor";else if(q<4)quality="Fair";else if(q<10)quality="Good";else if(q<40)quality="Very good";else if(q<100)quality="Extremely good";else quality="Exceptionally good";
+ if(q<.01)quality="Exceptionally poor";else if(q<.1)quality="Extremely poor";else if(q<1)quality="Very poor";else if(q<4)quality="Poor";else if(q<10)quality="Fair";else if(q<40)quality="Good";else if(q<100)quality="Very good";else if(q<400)quality="Extremely good";else quality="Exceptionally good";
  const support=q<1?"Systematic bolting with fibre-reinforced shotcrete likely required":q<4?"Systematic bolting and shotcrete commonly considered":q<10?"Spot bolting or light systematic support may be considered":"Generally light support, subject to span and observed ground response";
  document.getElementById("q-badge").textContent=F(q,3);document.getElementById("q-title").textContent=quality+" rock mass";
  document.getElementById("q-summary").textContent=support;
